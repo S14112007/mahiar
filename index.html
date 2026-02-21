@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenspace Modern Chair | AR Experience</title>
+
+<!-- A-Frame -->
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<!-- AR.js -->
+<script src="https://cdn.jsdelivr.net/npm/ar.js@3.4.5/aframe/build/aframe-ar.js"></script>
+
+<style>
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f5f5; text-align: center; }
+header { background: black; color: white; padding: 15px; font-size: 22px; font-weight: bold; }
+.tagline { margin: 10px; font-size: 16px; color: #444; }
+
+.ar-section {
+  width: 100%;
+  height: 50vh;
+  position: relative;
+  background: white;
+}
+
+.ar-real-btn {
+  background: #000;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+.features { text-align: left; max-width: 500px; margin: auto; padding: 20px; }
+.price { font-size: 26px; color: green; font-weight: bold; }
+.old-price { text-decoration: line-through; color: red; }
+.discount { background: red; color: white; padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 5px; }
+.buy-btn { background: green; color: white; padding: 12px 20px; border: none; border-radius: 5px; margin: 10px; font-size: 16px; width: 80%; cursor: pointer; }
+</style>
+</head>
+
+<body>
+
+<header>Zenspace</header>
+
+<div class="tagline">
+  Premium Comfort. Smart Design. <b>Experience in Your Room.</b>
+</div>
+
+<!-- AR SECTION -->
+<div class="ar-section">
+
+<button class="ar-real-btn">
+  📷 Scan Hiro Marker to View
+</button>
+
+<a-scene 
+  embedded 
+  arjs="sourceType: webcam; debugUIEnabled: false;"
+  vr-mode-ui="enabled: false">
+
+  <a-marker preset="hiro">
+
+    <a-entity 
+      id="chairModel"
+      gltf-model="chair.glb"
+      scale="0.5 0.5 0.5"
+      rotation="0 0 0"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
+    </a-entity>
+
+  </a-marker>
+
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+</div>
+
+<div class="features">
+  <ul>
+    <li>Ergonomic lumbar support (Real Scale)</li>
+    <li>360° smooth rotation</li>
+    <li>Premium breathable cushion</li>
+  </ul>
+</div>
+
+<div>
+  <span class="old-price">₹12,999</span>
+  <div class="price">₹8,999</div>
+  <div class="discount">30% Limited Offer</div>
+</div>
+
+<button class="buy-btn">Buy Now</button>
+
+<footer>
+  © 2026 Zenspace | WebXR Immersive Experience
+</footer>
+
+</body>
+</html>
